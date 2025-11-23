@@ -88,7 +88,7 @@ RUN set -eux; \
     # create primary group for the application
     groupadd --system --gid "${PGID}" appgroup; \
     # find the group name that already has GID
-    AUDIO_GRP="$(getent group ${AUDIO_GID} | cut -d: -f1)"; \
+    AUDIO_GRP="$(getent group ${AUDIO_GID} | cut -d: -f1 || echo '')"; \
     # create the user and add it to that group
     useradd --system --uid "${PUID}" --gid appgroup \
             --groups "${AUDIO_GRP}" --create-home appuser
